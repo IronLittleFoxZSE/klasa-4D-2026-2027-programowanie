@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="ConvertersMauiApp.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:ConvertersMauiApp.Converters"
+             x:Name="thisPage"
+             BindingContext="{x:Reference thisPage}">
+    <ContentPage.Resources>
+        <converters:GradeToGradeTextConverter x:Key="GradeToGradeTextConverter" />
+        <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+        <!--<converters:BoolToTextConverter x:Key="BoolToTextConverter" />-->
+        <converters:BoolToTextConverter x:Key="BoolToTextConverter"
+                                        FalseMessage="Szkoda :("
+                                        TrueMessage="Dziekuję" />
+        <converters:BoolToTextConverter x:Key="LegalAgeBoolToTextConverter"
+                                        FalseMessage="Niepełnoletni"
+                                        TrueMessage="Pełnoletni" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <StackLayout>
+            <Label Text="Wprowadź ocenę ucznia:" />
+            <Stepper x:Name="gradeStepper"
+                     Maximum="6"
+                     Minimum="1"
+                     Value="{Binding Grade}" />
+            <Label Text="{Binding Value, Source={x:Reference gradeStepper}}" />
+            <Label Text="{Binding TextGrade}" />
+            <Label Text="{Binding Value, Source={x:Reference gradeStepper}, Converter={x:StaticResource GradeToGradeTextConverter}}" TextColor="{Binding IsChecked, Source={x:Reference colorChangeCheckBox}, Converter={x:StaticResource BoolToColorConverter}}" />
+
+            <Label Text="Zaznaczony - zielony; nie zaznaczony - czerwony" />
+            <CheckBox x:Name="colorChangeCheckBox" IsChecked="False" />
+            <Label Text="Ten kolor tekstu będzie się zmieniał" TextColor="{Binding IsChecked, Source={x:Reference colorChangeCheckBox}, Converter={x:StaticResource BoolToColorConverter}}" />
+
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Subskrypcja:" VerticalOptions="Center" />
+                <CheckBox x:Name="subCheckBox" />
+                <Label Text="{Binding IsChecked, Source={x:Reference subCheckBox}, Converter={x:StaticResource BoolToTextConverter}}"
+                       TextColor="{Binding IsChecked, Source={x:Reference subCheckBox}, Converter={x:StaticResource BoolToColorConverter}}"
+                       VerticalOptions="Center" />
+            </StackLayout>
+
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Zaznacz jeśli jesteś pełnoletni:" VerticalOptions="Center" />
+                <CheckBox x:Name="legalAgeCheckBox" />
+                <Label Text="{Binding IsChecked, Source={x:Reference legalAgeCheckBox}, Converter={x:StaticResource LegalAgeBoolToTextConverter}}" />
+            </StackLayout>
+
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Zgoda rodzica" VerticalOptions="Center" />
+                <CheckBox x:Name="parentCheckBox" />
+                <Label>
+                    <Label.Text>
+                        <Binding Path="IsChecked" Source="{x:Reference parentCheckBox}">
+                            <!--<Binding.Path>IsChecked</Binding.Path>-->
+                            <Binding.Converter>
+                                <converters:BoolToTextConverter FalseMessage="Nie" TrueMessage="Tak" />
+                            </Binding.Converter>
+                        </Binding>
+                    </Label.Text>
+                </Label>
+            </StackLayout>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>
