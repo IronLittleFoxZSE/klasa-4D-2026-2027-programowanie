@@ -15,6 +15,7 @@
         <converters:BoolToTextConverter x:Key="LegalAgeBoolToTextConverter"
                                         FalseMessage="Niepełnoletni"
                                         TrueMessage="Pełnoletni" />
+        <converters:RgbToColorConverter x:Key="RgbToColorConverter" />
     </ContentPage.Resources>
 
     <ScrollView>
@@ -60,6 +61,34 @@
                     </Label.Text>
                 </Label>
             </StackLayout>
+
+            <Label Text="Czerwony" />
+            <Slider x:Name="redSlider"
+                    Maximum="255"
+                    Minimum="0" />
+            <Label Text="Zielony" />
+            <Slider x:Name="greenSlider"
+                    Maximum="255"
+                    Minimum="0" />
+            <Label Text="Niebieski" />
+            <Slider x:Name="blueSlider"
+                    Maximum="255"
+                    Minimum="0" />
+
+            <BoxView x:Name="colorBoxView"
+                     HeightRequest="100"
+                     HorizontalOptions="Center"
+                     WidthRequest="100">
+                <BoxView.Color>
+                    <MultiBinding Converter="{x:StaticResource RgbToColorConverter}" Mode="TwoWay">
+                        <Binding Path="Value" Source="{x:Reference redSlider}" />
+                        <Binding Path="Value" Source="{x:Reference greenSlider}" />
+                        <Binding Path="Value" Source="{x:Reference blueSlider}" />
+                    </MultiBinding>
+                </BoxView.Color>
+            </BoxView>
+            <Button Clicked="Button_Clicked" Text="Zmień kolor" />
+
 
         </StackLayout>
     </ScrollView>

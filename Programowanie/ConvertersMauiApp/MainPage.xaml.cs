@@ -41,5 +41,9 @@ namespace ConvertersMauiApp
             InitializeComponent();
         }
 
+        private void Button_Clicked(object sender, EventArgs e)
+        {
+            colorBoxView.Color = new Color(0, 127, 255);
+        }
     }
 }
